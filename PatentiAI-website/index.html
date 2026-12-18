@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PatentiAI | From Idea to Impact</title>
+<meta name="description" content="PatentiAI is a research and development and innovation firm exploring AI, IoT and embedded systems, electronics, software systems and product prototyping.">
+<meta name="theme-color" content="#05090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305090b'/%3E%3Cpath d='M8 24V8h9v8H8M20 24V8h4v16z' fill='%235fd3cc'/%3E%3C/svg%3E">
+<style>
+html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+@font-face{font-family:"NT Brick Sans";src:url(fonts/NTBrickSans.ttf) format("truetype");font-display:swap}
+
+/* Layout: single dark column site. Sticky slim header, hero over a live node-field canvas,
+   then hairline-ruled sections with a left label column and right content column. */
+:root{
+  --bg:#05090b;
+  --bg-raise:#0a1316;
+  --fg:#eef4f4;
+  --muted:#8fa0a2;
+  --line:rgba(190,235,232,.13);
+  --teal:#5fd3cc;
+  --teal-soft:rgba(95,211,204,.12);
+  --f-display:"NT Brick Sans","Courier New",monospace;
+  --f-body:"Times New Roman",Times,"Liberation Serif",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1.15rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--teal);outline-offset:4px}
+::selection{background:var(--teal);color:#021012}
+
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* logo */
+.logo{font-family:var(--f-display);font-size:1.5rem;line-height:1;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.logo em{font-style:normal;background:linear-gradient(135deg,#9ff0ea,#3fb8b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(5,9,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:4rem}
+.nav{display:flex;gap:1.8rem;font-size:1rem;letter-spacing:.06em;color:var(--muted)}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--teal)}
+.pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--teal);color:var(--teal);padding:.55rem 1.15rem;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s;background:transparent;cursor:pointer;font-family:var(--f-body)}
+.pill:hover{background:var(--teal);color:#021012}
+.pill.solid{background:var(--teal);color:#021012}
+.pill.solid:hover{background:#fff;border-color:#fff}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.hero .wrap{position:relative;padding-block:clamp(4rem,10vw,8rem) 3.5rem;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.hero .logo{font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:.03em}
+.tag{display:flex;align-items:center;gap:1.1rem;margin-top:1.4rem;color:var(--teal);font-size:.95rem;letter-spacing:.42em;text-transform:uppercase}
+.tag::before,.tag::after{content:"";height:1px;width:clamp(1.5rem,6vw,4rem);background:linear-gradient(90deg,transparent,var(--teal))}
+.tag::after{transform:scaleX(-1)}
+.hero h1{margin:clamp(2.4rem,5vw,4rem) 0 0;max-width:21ch;font-weight:400;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.hero h1 i{color:var(--teal)}
+.hero p.lead{max-width:46ch;margin:1.6rem 0 0;color:#b9c6c7;font-size:1.25rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:2.4rem}
+.ghost{color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.15rem;transition:color .2s,border-color .2s;font-size:1.05rem}
+.ghost:hover{color:var(--fg);border-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-top:clamp(3rem,7vw,5rem);font-size:.9rem;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.readout b{color:var(--teal);font-weight:400}
+
+/* sections */
+section{border-bottom:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:2rem 4rem;padding-block:clamp(4rem,9vw,7.5rem)}
+.label{position:relative;font-family:var(--f-display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);padding-top:.5rem;line-height:1.5}
+@media(min-width:861px){.label{position:sticky;top:6rem;align-self:start}}
+h2{margin:0 0 1.4rem;font-weight:400;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;max-width:22ch}
+.body p{margin:0 0 1.2rem;max-width:62ch;color:#c3cfd0}
+.body p.big{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.45;color:var(--fg)}
+
+/* domains */
+.rows{margin-top:2.2rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:.6rem 2rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line);position:relative;transition:padding .3s,background .3s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.row:hover{padding-left:1.2rem;background:linear-gradient(90deg,var(--teal-soft),transparent 70%)}
+.row:hover::before{transform:scaleY(1)}
+.row h3{margin:0;font-weight:400;font-size:1.45rem;line-height:1.2}
+.row p{margin:0;color:var(--muted);font-size:1.05rem}
+.row .arr{color:var(--teal);font-size:1.3rem;opacity:.4;transition:opacity .3s,transform .3s}
+.row:hover .arr{opacity:1;transform:translateX(4px)}
+
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.2rem}
+.cell{background:var(--bg);padding:1.8rem 1.6rem 2rem;transition:background .3s}
+.cell:hover{background:var(--bg-raise)}
+.cell h3{margin:0 0 .6rem;font-weight:400;font-size:1.35rem;line-height:1.25}
+.cell h3::before{content:"";display:block;width:1.4rem;height:1px;background:var(--teal);margin-bottom:1rem}
+.cell p{margin:0;color:var(--muted);font-size:1.05rem}
+.grid .wide{grid-column:1/-1}
+
+/* vision */
+.vision{position:relative;overflow:hidden}
+.vision .sec{padding-block:clamp(5rem,11vw,9rem)}
+.vision blockquote{margin:0;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.22;letter-spacing:-.01em;max-width:26ch;text-wrap:balance}
+.vision blockquote i{color:var(--teal)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.pillars h3{margin:0 0 .4rem;font-weight:400;font-size:1.15rem;color:var(--teal);letter-spacing:.04em}
+.pillars p{margin:0;color:var(--muted);font-size:1.02rem}
+
+/* contact */
+.reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.2rem}
+.chan{background:var(--bg);padding:2rem 1.8rem;display:grid;gap:1.2rem;align-content:start;transition:background .3s}
+.chan:hover{background:var(--bg-raise)}
+.chan h3{margin:0;font-weight:400;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chan .val{font-size:clamp(1.05rem,2vw,1.45rem);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.copy{font:inherit;font-size:.9rem;letter-spacing:.08em;color:var(--teal);background:none;border:0;border-bottom:1px solid var(--teal);cursor:pointer;padding:0 0 1px}
+.copy:hover{color:#fff;border-color:#fff}
+
+/* footer */
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem;padding-block:4rem 2.5rem}
+footer .tg{margin-top:.9rem;color:var(--teal);font-size:.8rem;letter-spacing:.34em;text-transform:uppercase}
+footer h4{margin:0 0 1rem;font-weight:400;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:1.05rem}
+footer a:hover{color:var(--teal)}
+.legal{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding-block:1.4rem}
+.legal .wrap{display:block;padding-block:0}
+
+@media(max-width:860px){
+  .sec{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .reach{grid-template-columns:minmax(0,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap>div:first-child{grid-column:1/-1}
+  .nav{display:none}
+}
+@media(max-width:640px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row p{grid-column:1/2}
+  .row .arr{grid-row:1;grid-column:2}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .top .pill{padding:.45rem .8rem;font-size:.8rem}
+  .logo{font-size:1.2rem}
+  .tag{letter-spacing:.28em;font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="PatentiAI home">PATENTI <em>AI</em></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#domains">Research</a>
+      <a href="#innovation">Innovation</a>
+      <a href="#collaboration">Collaboration</a>
+      <a href="#vision">Vision</a>
+    </nav>
+    <a href="#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="logo" role="img" aria-label="PatentiAI">PATENTI <em>AI</em></div>
+    <div class="tag">From idea to impact</div>
+    <h1>Research and development for the problems <i>no one has solved yet.</i></h1>
+    <p class="lead">PatentiAI is an R&amp;D and innovation firm. We explore emerging technology, test new ideas and turn promising research into products that work.</p>
+    <div class="cta">
+      <a href="#contact" class="pill solid">Discuss a research challenge</a>
+      <a href="#domains" class="ghost">Explore research domains</a>
+    </div>
+    <div class="readout" aria-hidden="true">
+      <span>Research field <b id="r-n">0</b> nodes</span>
+      <span>Links <b id="r-l">0</b></span>
+      <span>Probe <b id="r-p">0.00, 0.00</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap sec">
+    <div class="label">About PatentiAI</div>
+    <div class="body">
+      <h2>A research and development firm built around curiosity.</h2>
+      <p class="big">We exist to explore what technology can do next, and to help businesses reach it before it becomes obvious.</p>
+      <p>PatentiAI is a research and development firm. We work on open technical questions where the answer is not yet known, and we approach them the way researchers do: form a hypothesis, build something to test it, measure what happens and refine.</p>
+      <p>Businesses come to us when they want to explore a technological possibility, understand a complex challenge or move an idea toward a working product. We bring research discipline and engineering practice to the same table.</p>
+    </div>
+  </div>
+</section>
+
+<section id="domains">
+  <div class="wrap sec">
+    <div class="label">Research domains</div>
+    <div class="body">
+      <h2>Where we direct our research.</h2>
+      <p>These are the areas of technology we study and build in. Each one is a field of inquiry, and many of the most interesting problems sit where two of them meet.</p>
+      <div class="rows">
+        <div class="row"><h3>Artificial Intelligence &amp; Intelligent Systems</h3><p>Learning systems, perception and decision-making that adapt to real-world conditions.</p><span class="arr" aria-hidden="true">→</span></div>
+        <div class="row"><h3>IoT &amp; Embedded Systems</h3><p>Connected devices, sensing and firmware designed to run reliably at the edge.</p><span class="arr" aria-hidden="true">→</span></div>
+        <div class="row"><h3>Electronics &amp; Hardware</h3><p>Circuit design, signal chains and hardware architectures built for new capabilities.</p><span class="arr" aria-hidden="true">→</span></div>
+        <div class="row"><h3>Computational &amp; Software Systems</h3><p>Algorithms, models and software infrastructure for complex computation.</p><span class="arr" aria-hidden="true">→</span></div>
+        <div class="row"><h3>Product Research &amp; Prototyping</h3><p>Fast, rigorous cycles that take a concept to a working prototype and test it.</p><span class="arr" aria-hidden="true">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="innovation">
+  <div class="wrap sec">
+    <div class="label">Research &amp; innovation</div>
+    <div class="body">
+      <h2>What we help businesses achieve.</h2>
+      <p>Every engagement starts from a question. Depending on the question, the work takes one of these forms.</p>
+      <div class="grid">
+        <div class="cell"><h3>New product development</h3><p>Move from a concept to a technically sound product, with research guiding each design decision.</p></div>
+        <div class="cell"><h3>Existing product improvement</h3><p>Study what limits a current product and research ways to make it faster, smarter or more reliable.</p></div>
+        <div class="cell"><h3>Technical problem-solving</h3><p>Investigate hard engineering problems that standard approaches have not resolved.</p></div>
+        <div class="cell"><h3>Emerging technology exploration</h3><p>Assess new technologies early, understand what is possible and decide where to place your effort.</p></div>
+        <div class="cell wide"><h3>Experimental research and development</h3><p>Design and run experiments to test unproven ideas, and learn quickly which ones deserve further investment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collaboration">
+  <div class="wrap sec">
+    <div class="label">Industry collaboration</div>
+    <div class="body">
+      <h2>Why businesses work with PatentiAI.</h2>
+      <p class="big">Research is more productive when it sits close to the people who understand the problem.</p>
+      <div class="grid">
+        <div class="cell"><h3>Explore new opportunities</h3><p>Find technological directions your business has not yet considered.</p></div>
+        <div class="cell"><h3>Address open challenges</h3><p>Take on unresolved engineering problems with a dedicated research effort.</p></div>
+        <div class="cell"><h3>Develop innovative solutions</h3><p>Create products and systems built on original technical work.</p></div>
+        <div class="cell"><h3>Strengthen your capability</h3><p>Grow your own research and innovation strength through shared work.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="vision">
+  <div class="wrap sec">
+    <div class="label">Philosophy &amp; vision</div>
+    <div class="body">
+      <blockquote>We want research to leave the lab and <i>change how things work</i> in the real world.</blockquote>
+      <div class="pillars">
+        <div><h3>Long-term ambition</h3><p>To become a trusted source of original technology for industries that depend on innovation.</p></div>
+        <div><h3>Collaborative innovation</h3><p>Better ideas emerge when researchers and businesses build them together.</p></div>
+        <div><h3>Impact over output</h3><p>A result matters when it is used. We measure our work by what it makes possible.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap sec">
+    <div class="label">Contact us</div>
+    <div class="body">
+      <h2>Start a conversation about your research challenge.</h2>
+      <p>Write to us or message us on WhatsApp. Please include your company name and a short description of what you want to research. We will read it carefully and reply.</p>
+      <div class="reach">
+        <div class="chan">
+          <h3>Email</h3>
+          <div class="val" id="c-email">contact.patentiai@gmail.com</div>
+          <div class="acts"><a class="pill solid" id="a-mail" href="mailto:contact.patentiai@gmail.com">Write an email</a><button class="copy" type="button" data-copy="email">Copy address</button></div>
+        </div>
+        <div class="chan">
+          <h3>WhatsApp</h3>
+          <div class="val" id="c-wa">+91 98774 84538</div>
+          <div class="acts"><a class="pill solid" id="a-wa" href="https://wa.me/919877484538" target="_blank" rel="noopener">Message on WhatsApp</a><button class="copy" type="button" data-copy="wa">Copy number</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo">PATENTI <em>AI</em></div>
+      <div class="tg">From idea to impact</div>
+    </div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="#about">About</a></li><li><a href="#domains">Research domains</a></li><li><a href="#innovation">Research &amp; innovation</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#vision">Vision</a></li></ul></div>
+    <div><h4>Follow</h4><ul id="social">
+      <li><a href="https://www.linkedin.com/company/patentiai/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/patentiai" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li id="f-email">contact.patentiai@gmail.com</li><li id="f-wa">+91 98774 84538</li><li><a href="#contact">Discuss a research challenge</a></li></ul></div>
+  </div>
+  <div class="legal"><div class="wrap">© 2026 PatentiAI. All rights reserved.</div></div>
+</footer>
+
+<script>
+const CONTACT={email:"contact.patentiai@gmail.com",wa:"+91 98774 84538"};
+function copyText(t,btn){
+  const done=()=>{if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1400)}};
+  const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copy==="email"?CONTACT.email:CONTACT.wa,b)));
+
+/* hero: interactive research field */
+(function(){
+  const cv=document.getElementById("field"),hero=document.getElementById("hero"),ctx=cv.getContext("2d");
+  const rn=document.getElementById("r-n"),rl=document.getElementById("r-l"),rp=document.getElementById("r-p");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,dpr,N=[],mx=-9999,my=-9999,running=true,links=0;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    const r=hero.getBoundingClientRect();W=r.width;H=r.height;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.max(36,Math.min(110,Math.round(W*H/13000)));
+    N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.2+.6}));
+    rn.textContent=n;
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);links=0;
+    const L=Math.min(150,W/5+30),P=190;
+    for(const a of N){
+      if(!reduce){
+        a.x+=a.vx;a.y+=a.vy;
+        if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+        const dx=mx-a.x,dy=my-a.y,d=Math.hypot(dx,dy);
+        if(d<P&&d>1){a.x+=dx/d*.5;a.y+=dy/d*.5}
+      }
+    }
+    for(let i=0;i<N.length;i++){
+      const a=N[i];
+      for(let j=i+1;j<N.length;j++){
+        const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<L){links++;ctx.strokeStyle="rgba(95,211,204,"+(1-d/L)*.35+")";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+      }
+      const dm=Math.hypot(a.x-mx,a.y-my);
+      if(dm<P){ctx.strokeStyle="rgba(255,255,255,"+(1-dm/P)*.55+")";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke()}
+      ctx.fillStyle=dm<P?"#fff":"rgba(95,211,204,.85)";
+      ctx.fillRect(a.x-a.r,a.y-a.r,a.r*2,a.r*2);
+    }
+    if(mx>-999){ctx.strokeStyle="rgba(95,211,204,.6)";ctx.strokeRect(mx-7,my-7,14,14)}
+    rl.textContent=links;
+  }
+  function loop(){if(running&&!reduce){draw();requestAnimationFrame(loop)}}
+  function move(x,y){const r=hero.getBoundingClientRect();mx=x-r.left;my=y-r.top;rp.textContent=(mx/W).toFixed(2)+", "+(my/H).toFixed(2)}
+  hero.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+  hero.addEventListener("pointerleave",()=>{mx=my=-9999});
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running&&!reduce){running=true;loop()}running=v}).observe(hero);
+  let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{size();if(reduce)draw()},150)});
+  size();if(reduce){for(let k=0;k<30;k++)for(const a of N){a.x+=a.vx*20;a.y+=a.vy*20}draw()}else loop();
+})();
+</script>
+</body>
+</html>
